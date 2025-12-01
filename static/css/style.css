@@ -1,0 +1,789 @@
+/* ========================================================= */
+/*                 VILLAJEBAR — CSS MASTER                   */
+/*           Premium, consistente e totalmente limpo          */
+/* ========================================================= */
+
+/* ------------------------ */
+/*      ROOT VARIABLES      */
+/* ------------------------ */
+:root {
+    --bg: #ffffff;
+    --surface: #fff;
+    --muted: #6b6b6b;
+    --accent: #C9A23F;
+    --dark: #0b0b0b;
+    --max-width: 1100px;
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: 0.25s ease;
+    --soft-shadow: 0 6px 18px rgba(201,162,63,0.35);
+}
+
+/* ------------------------ */
+/*       GLOBAL RESET       */
+/* ------------------------ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+
+
+/* ========================================================= */
+/*                         HEADER                            */
+/* ========================================================= */
+.vb-header {
+    background: var(--dark);
+    color: #fff;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.vb-top {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.hamburger {
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.vb-logo {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+
+
+/* ========================================================= */
+/*                         HERO                              */
+/* ========================================================= */
+.hero {
+    height: 60vh;
+    background-image: url('../img/BANNER VILLAJE.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+
+    position: relative;
+    padding: 40px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.35));
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-inner h1 {
+    font-size: 2.6rem;
+    margin-bottom: 12px;
+}
+
+
+
+/* ========================================================= */
+/*                         BUTTONS                           */
+/* ========================================================= */
+.btn-primary {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-block;
+    transition: var(--transition);
+    box-shadow: var(--soft-shadow);
+    text-align: center;
+}
+
+.btn-ver-shows {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-block;
+    transition: var(--transition);
+    box-shadow: var(--soft-shadow);
+    text-align: center;
+    margin: 25px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(201,162,63,0.45);
+    filter: brightness(1.08);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================================= */
+/*                          SECTIONS                         */
+/* ========================================================= */
+.section {
+    max-width: var(--max-width);
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.prox-show{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+    color: var(--dark);
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-top: -6px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+
+
+/* ========================================================= */
+/*                      SHOWS — CARD PREMIUM                 */
+/* ========================================================= */
+.card {
+    width: 280px;
+    max-width: 280px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+}
+
+.card-image {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    background: #ddd;
+    transition: 0.35s ease;
+}
+
+.card:hover .card-image {
+    transform: scale(1.06);
+}
+
+.card-content {
+    padding: 16px 18px;
+}
+
+.card-artista {
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.desc {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.card-footer {
+    padding: 14px 18px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.card-footer .name {
+    font-weight: 600;
+    color: #333;
+}
+
+.swiper-slide {
+    display: flex;
+}
+
+.swiper-wrapper{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+
+
+
+/* ========================================================= */
+/*                       FORM — RESERVA                      */
+/* ========================================================= */
+.form-reserva {
+    max-width: 600px;
+    margin: 40px auto;
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--dark);
+}
+
+.form-reserva input,
+.form-reserva textarea,
+.form-reserva select {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-reserva input:focus,
+.form-reserva textarea:focus,
+.form-reserva select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201,162,63,0.25);
+    outline: none;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+}
+
+.form-reserva select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23999' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+
+
+/* ========================================================= */
+/*               INSTITUCIONAL / DIFERENCIAIS                */
+/* ========================================================= */
+.institucional-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.inst-item {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.inst-item h3 {
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+
+
+/* ========================================================= */
+/*                        CTA FINAL                          */
+/* ========================================================= */
+.cta-final {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.cta-final h3 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+
+
+/* ========================================================= */
+/*                          FOOTER                           */
+/* ========================================================= */
+.footer {
+    background-color: #111;
+    color: #fff;
+    padding: 40px 20px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer h3 {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    color: #aaa;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+
+
+/* ========================================================= */
+/*                          ADMIN                            */
+/* ========================================================= */
+.admin-card {
+    background: var(--surface);
+    padding: 12px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+}
+
+
+
+/* ========================================================= */
+/*                          LOGIN                            */
+/* ========================================================= */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    background: var(--bg);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-bottom: 20px;
+    color: var(--dark);
+    letter-spacing: 1px;
+}
+
+.login-form .form-group {
+    text-align: left;
+}
+
+.login-form input {
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    width: 100%;
+    margin-top: 6px;
+    transition: .25s ease;
+}
+
+.login-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201,162,63,0.25);
+    outline: none;
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+
+/* ========================================================= */
+/*                        RESPONSIVE                         */
+/* ========================================================= */
+@media (max-width: 900px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        height: 50vh;
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        max-width: 90%;
+    }
+}
+
+/* ========================================================= */
+/*                       ÁREA ADMIN                          */
+/* ========================================================= */
+
+.admin-wrapper {
+    max-width: var(--max-width);
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.admin-wrapper h2 {
+    margin-bottom: 18px;
+    font-size: 1.8rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.admin-form {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 1fr 200px 1fr;
+    gap: 14px;
+}
+
+.admin-form input,
+.admin-form textarea {
+    padding: 0.9rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 1rem;
+    transition: .25s ease;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201,162,63,0.25);
+    outline: none;
+}
+
+.admin-btn {
+    width: 200px;
+    margin-top: 8px;
+    align-self: flex-end;
+}
+
+@media (max-width: 800px) {
+    .admin-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-btn {
+        width: 100%;
+    }
+}
+
+/* ========================================================= */
+/*            ADMIN — UI PREMIUM (VERSÃO MELHORADA)          */
+/* ========================================================= */
+
+/* HEADER */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px;
+    background: linear-gradient(135deg, var(--dark), #1a1a1a);
+    border-radius: var(--radius);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    margin-bottom: 40px;
+}
+
+.admin-header h2 {
+    font-size: 2.1rem;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.admin-header .subtitle {
+    color: #ddd;
+    font-size: 0.95rem;
+}
+
+.admin-header .btn-primary {
+    background: var(--accent);
+    padding: 14px 26px;
+    font-size: 1rem;
+    box-shadow: 0 8px 18px rgba(201,162,63,0.35);
+}
+
+.admin-header .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(201,162,63,.55);
+}
+
+/* GRID */
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+@media (max-width: 900px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* BOXES */
+.admin-box {
+    background: var(--surface);
+    padding: 26px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid #f2f2f2;
+}
+
+.admin-box:hover {
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+}
+
+.admin-box-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: var(--dark);
+}
+
+/* LISTA DE CARDS */
+.admin-shows-grid,
+.admin-reservas-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CARD */
+.admin-card {
+    display: flex;
+    gap: 18px;
+    padding: 16px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.admin-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+}
+
+/* THUMB */
+.admin-thumb {
+    width: 95px;
+    height: 95px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #ddd;
+}
+
+.admin-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.admin-date {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* Texto */
+.admin-desc,
+.admin-card p {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #444;
+}
+
+/* BOTÃO DE REMOVER */
+.admin-remove-btn,
+.btn-danger {
+    align-self: center;
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 16px;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-danger:hover {
+    background: #e63a3a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(255,50,50,0.35);
+}
+
+/* ESTADO VAZIO */
+.empty {
+    padding: 14px;
+    background: #f7f7f7;
+    border-radius: var(--radius);
+    text-align: center;
+    color: #777;
+    border: 1px solid #e0e0e0;
+}
+
+
+.flash-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.flash-modal.hidden {
+    display: none;
+}
+.flash-box {
+    background: #111;
+    color: #fff;
+    padding: 25px 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,.6);
+}
+.flash-box button {
+    margin-top: 15px;
+    border: none;
+    padding: 10px 18px;
+    background: gold;
+    color: #000;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.vb-logo img.logo-img {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .vb-logo img.logo-img {
+        height: 42px;
+    }
+}
+
+.dev-by {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+.dev-by a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.dev-by a:hover {
+    color: #fff;
+    text-decoration: underline;
+}

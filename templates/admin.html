@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Painel Administrativo — VillajeBar{% endblock %}
+{% block content %}
+
+<section class="admin-wrapper">
+
+    <!-- HEADER -->
+    <div class="admin-header">
+        <div class="admin-title">
+            <h2>Painel Administrativo</h2>
+            <p class="subtitle">Gerencie shows, reservas e mantenha tudo sob controle</p>
+        </div>
+
+        <a class="btn-primary admin-new-btn" href="{{ url_for('admin_new_show') }}">➕ Novo Show</a>
+    </div>
+
+    <!-- GRID PRINCIPAL -->
+    <div class="admin-grid">
+
+        <!-- SHOWS -->
+        <div class="admin-box">
+            <h3 class="admin-box-title">🎤 Shows Cadastrados</h3>
+
+            {% if shows %}
+            <div class="admin-shows-grid">
+                {% for s in shows %}
+                <div class="admin-card">
+
+                    <img src="{{ s['imagem_url'] or url_for('static', filename='img/placeholder.jpg') }}"
+                         alt="{{ s['artista'] }}"
+                         class="admin-thumb">
+
+                    <div class="admin-info">
+                        <h4>{{ s['artista'] }}</h4>
+                        <p class="admin-date">📅 {{ s['data_show'] | format_date }}</p>
+                        {% if s['descricao'] %}
+                        <p class="admin-desc">{{ s['descricao'] }}</p>
+                        {% endif %}
+                    </div>
+
+                    <form method="post"
+                          action="{{ url_for('admin_delete_show', id_show=s['id_show']) }}"
+                          onclick="return confirm('Tem certeza que deseja remover este show?');">
+                        <button class="btn-danger admin-remove-btn">🗑 Remover</button>
+                    </form>
+
+                </div>
+                {% endfor %}
+            </div>
+
+            {% else %}
+                <p class="empty">🚫 Nenhum show cadastrado.</p>
+            {% endif %}
+        </div>
+
+
+
+        <!-- RESERVAS -->
+        <div class="admin-box">
+            <h3 class="admin-box-title">📅 Últimas Reservas</h3>
+
+            {% if reservas %}
+            <div class="admin-reservas-grid">
+                {% for r in reservas %}
+                <div class="admin-card">
+                    <div class="admin-info">
+                        <h4>{{ r['nome_cliente'] }}</h4>
+
+                        <p><strong>Data:</strong> {{ r['data_reserva'] }}</p>
+                        <p><strong>Pessoas:</strong> {{ r['quantidade_pessoas'] }}</p>
+                        <p><strong>Telefone:</strong> {{ r['telefone'] }}</p>
+
+                        {% if r['observacao'] %}
+                            <p><strong>Obs:</strong> {{ r['observacao'] }}</p>
+                        {% else %}
+                            <p><strong>Obs:</strong> (nenhuma)</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% else %}
+                <p class="empty">📭 Nenhuma reserva encontrada.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

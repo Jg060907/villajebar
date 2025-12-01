@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Shows — VillajeBar{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2>Todos os Shows</h2>
+
+    <div class="swiper-container shows-swiper">
+        <div class="swiper-wrapper">
+
+            {% for s in shows %}
+            <div class="swiper-slide">
+                <div class="card">
+                    <img src="{{ s['imagem_url'] or url_for('static', filename='img/placeholder.jpg') }}"
+                         class="card-image" alt="{{ s['artista'] }}">
+
+                    <div class="card-content">
+                        <div class="card-artista">{{ s['artista'] }}</div>
+                        <div class="desc">{{ s['descricao'] }}</div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span class="name">{{ s['data_show'] | format_date }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+{% endblock %}

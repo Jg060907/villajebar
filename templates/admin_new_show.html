@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Novo Show — Admin{% endblock %}
+{% block content %}
+
+<section class="admin-wrapper">
+    <h2>Novo Show</h2>
+
+    <form class="admin-form" method="POST" enctype="multipart/form-data" action="{{ url_for('admin_new_show') }}">
+
+        <div class="admin-row">
+            <input type="text" name="artista" placeholder="Artista" required>
+
+            <input type="date" name="data_show" required>
+
+            <!-- SUBSTITUÍDO: AGORA É UPLOAD -->
+            <input type="file" name="imagem_file" accept="image/*" required>
+        </div>
+
+        <textarea name="descricao" placeholder="Descrição do show" rows="3" required></textarea>
+
+        <button class="btn-primary admin-btn" type="submit">Salvar</button>
+    </form>
+</section>
+
+{% endblock %}
